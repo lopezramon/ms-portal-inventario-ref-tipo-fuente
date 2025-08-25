@@ -1,0 +1,42 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: ms-portal-inventario-ref-tipo-fuente-deployment
+  namespace: dev-front-oss
+  labels:
+    app: ms-portal-inventario-ref-tipo-fuente
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-portal-inventario-ref-tipo-fuente
+  template:
+    metadata:
+      labels:
+        app: ms-portal-inventario-ref-tipo-fuente
+    spec:
+      containers:
+        - name: ms-portal-inventario-ref-tipo-fuente-container
+          image: image-registry.openshift-image-registry.svc:5000/dev-front-oss/ms-portal-inventario-ref-tipo-fuente:latest
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              memory: "100Mi"
+              cpu: "10m"
+#---
+#kind: Service
+#apiVersion: v1
+#metadata:
+#  name: ms-portal-inventario-ref-tipo-fuente-service
+#  namespace: dev-front-oss
+#spec:
+#  ports:
+#    - name: http
+#      port: 8080
+#      protocol: TCP
+#      targetPort: 8080
+#  selector:
+#    app: ms-portal-inventario-ref-tipo-fuente

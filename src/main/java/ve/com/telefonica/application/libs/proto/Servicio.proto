@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ve.com.telefonica.grpc";
+option java_outer_classname = "ServiceProto";
+
+package ve.com.telefonica;
+
+service ServiceGrpcService {
+  rpc Create (CreateServiceRequest) returns (ServiceReply) {}
+  rpc Update (UpdateServiceRequest) returns (ServiceReply) {}
+  rpc Get (GetServiceRequest) returns (ServiceReply) {}
+  rpc GetByControlId (GetServiceRequest) returns (ServiceReply) {}
+  rpc Remove(GetServiceRequest) returns (EmptyServiceReply) {}
+  rpc RemoveByControlId(GetServiceRequest) returns (EmptyServiceReply) {}
+  rpc Search(SearchServiceRequest) returns (SearchServiceReply) {}
+}
+
+message SearchServiceRequest {
+  string query = 1;
+  int32 page_number = 2;
+  int32 results_per_page = 3;
+  string control_id = 4;
+  string user_id = 5;
+}
+
+message GetServiceRequest {
+  int32 id=1;
+  string user_id = 2;
+}
+
+message UpdateServiceRequest {
+  int32 id = 1;
+  string label = 2;
+  string name = 3;
+  int32 status = 4;
+  int32 control_id = 5;
+  string attribute = 6;
+  string user_id = 7;
+}
+
+message CreateServiceRequest {
+  string label = 1;
+  string name = 2;
+  int32 status = 3;
+  int32 control_id = 4;
+  string attribute = 5;
+  string user_id = 6;
+}
+
+message ServiceReply {
+  int32 id = 1;
+  string label = 2;
+  string name = 3;
+  int32 status = 4;
+  int32 control_id = 5;
+  string attribute = 6;
+  string user_id = 7;
+}
+
+message EmptyServiceReply {}
+
+message SearchServiceReply {
+  int32 total=1;
+  int32 pages=2;
+  int32 page=3;
+  int32 limit=4;
+  repeated ServiceReply data = 5;
+  string user_id = 6;
+}

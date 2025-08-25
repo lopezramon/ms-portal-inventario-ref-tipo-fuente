@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+option java_multiple_files = true;
+option java_package = "ve.com.telefonica.grpc";
+option java_outer_classname = "LogPortalProto";
+
+package ve.com.telefonica;
+
+service LogPortalGrpcService {
+    rpc Create (CreateLogPortalRequest) returns (LogPortalReply) {}
+    rpc Get (GetLogPortalRequest) returns (LogPortalReply) {}
+    rpc Remove(RemoveLogPortalRequest) returns (EmptyLogPortalReply) {}
+    rpc Search(SearchLogPortalRequest) returns (SearchLogPortalReply) {}
+}
+
+message CreateLogPortalRequest {
+    string correlation_id = 1;
+    string service_name = 2;
+    string service_request = 3;
+    string service_response = 4;
+    int32 estatus_response = 5;
+    int32 duration = 6;
+    string created_by = 7;
+}
+
+message SearchLogPortalRequest {
+    string query = 1;
+    int32 page_number = 2;
+    int32 results_per_page = 3;
+    string user_id = 4;
+    google.protobuf.Timestamp createdStartDate=5;
+    google.protobuf.Timestamp createdEndDate=6;
+}
+
+message GetLogPortalRequest {
+    string correlationId=1;
+    string user_id = 2;
+}
+
+message RemoveLogPortalRequest {
+    google.protobuf.Timestamp createdStartDate=1;
+    google.protobuf.Timestamp createdEndDate=2;
+    string user_id = 3;
+}
+
+
+message LogPortalReply {
+    string correlationId=1;
+    string serviceName=2;
+    string serviceRequest=3;
+    string serviceResponse=4;
+    int32 statusResponse=5;
+    int32 duration=6;
+    string createdBy=7;
+    string updatedBy=8;
+}
+
+message EmptyLogPortalReply {}
+
+
+message SearchLogPortalReply {
+    int32 total=1;
+    int32 pages=2;
+    int32 page=3;
+    int32 limit=4;
+    repeated LogPortalReply data = 5;
+    string user_id = 6;
+}

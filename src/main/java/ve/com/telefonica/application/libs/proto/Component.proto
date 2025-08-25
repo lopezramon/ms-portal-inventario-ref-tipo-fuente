@@ -1,0 +1,211 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ve.com.telefonica.grpc";
+option java_outer_classname = "ComponentProto";
+
+package ve.com.telefonica;
+
+import "Control.proto";
+import "Servicio.proto";
+import "google/protobuf/timestamp.proto";
+
+service ComponentGrpcService {
+  rpc Create (CreateComponentRequest) returns (ComponentReply) {}
+  rpc Update (UpdateComponentRequest) returns (ComponentReply) {}
+  rpc Approve(ApproveComponentRequest) returns (ComponentReply) {}
+  rpc Get (GetComponentRequest) returns (ComponentReply) {}
+  rpc SearchRelation (SearchComponentRelationRequest) returns (SearchComponentRelationReply) {}
+  rpc Remove(GetComponentRequest) returns (EmptyComponentReply) {}
+  rpc Search(SearchComponentRequest) returns (SearchComponentReply) {}
+  rpc GetStatByRefComponentType(StatComponentRefComponentTypeRequest) returns (StatComponentReply) {}
+  rpc GetStatByRefNetwork(StatComponentRequest) returns (StatComponentReply) {}
+  rpc GetStatByRefSource(StatComponentRequest) returns (StatComponentReply) {}
+  rpc GetStatByRefRegions(StatComponentRefRegionsRequest) returns (StatComponentReply) {}
+  rpc GetStatByRefMarket(StatComponentRefMarketRequest) returns (StatComponentReply) {}
+  rpc searchClient (SearchComponentRelationRequest) returns (SearchComponentRelationReply) {}
+  rpc searchComponentByClient(SearchComponentByClientRequest) returns (SearchComponentReply) {}
+}
+
+message SearchComponentRequest {
+  string query = 1;
+  int32 page_number = 2;
+  int32 results_per_page = 3;
+  string component_id = 4;
+  string control_id = 5;
+  string label= 6;
+  string name= 7;
+  string ref_source_id = 8;
+  repeated string ref_component_type_ids = 9;
+  string ref_network_id = 10;
+  string region_id = 11;
+  string station_id = 12;
+  string code = 13;
+  string user_id = 14;
+}
+
+message GetComponentRequest {
+  int32 id=1;
+  string user_id = 2;
+}
+
+message SearchComponentRelationRequest {
+  int32 id=1;
+  int32 page_number_parent = 2;
+  int32 results_per_page_parent = 3;
+  int32 page_number_children = 4;
+  int32 results_per_page_children = 5;
+  string user_id = 6;
+}
+
+message ApproveComponentRequest {
+  int32 id=1;
+  int32 status = 2;
+  string approval_comment = 3;
+  string user_id = 4;
+}
+
+message UpdateComponentRequest {
+  int32 id=1;
+  string code = 2;
+  string label= 3;
+  string name= 4;
+  int32 status = 5;
+  string attribute= 6;
+  string service=7;
+  string observation = 8;
+  string approval_comment = 9;
+  UpdateControlRequest control = 10;
+  bool service_modified = 11;
+  int32  ref_source_id = 12;
+  int32  ref_component_type_id = 13;
+  int32  ref_network_id = 14;
+  int32  component_id = 15;
+  int32  region_id = 16;
+  int32  station_id = 17;
+  string user_id = 18;
+}
+
+message CreateComponentRequest {
+  string code = 1;
+  string label= 2;
+  string name= 3;
+  int32 status = 4;
+  string attribute=5;
+  string service=6;
+  string observation = 7;
+  string approval_comment = 8;
+  CreateControlRequest control = 9;
+  int32  ref_source_id = 10;
+  int32  ref_component_type_id = 11;
+  int32  ref_network_id = 12;
+  int32  component_id = 13;
+  int32  region_id = 14;
+  int32  station_id = 15;
+  int32  control_id = 16;
+  string user_id = 17;
+}
+
+message ComponentReply {
+  int32 id=1;
+  string code = 2;
+  string label= 3;
+  string name= 4;
+  int32 status = 5;
+  string attribute=6;
+  string service=7;
+  string observation = 8;
+  string approval_comment = 9;
+  int32  control_id = 10;
+  string control_name = 11;
+  string control_label = 12;
+  int32  ref_source_id = 13;
+  string ref_source_label = 14;
+  int32  ref_componentType_id = 15;
+  string ref_componentType_label = 16;
+  int32  ref_network_id = 17;
+  string ref_network_label = 18;
+  int32  component_id = 19;
+  int32  region_id = 20;
+  int32  station_id = 21;
+  string user_id = 22;
+  CreateControlRequest control = 23;
+  google.protobuf.Timestamp disabled_at = 24;
+}
+
+message EmptyComponentReply {}
+
+message SearchComponentReply {
+  int32 total=1;
+  int32 pages=2;
+  int32 page=3;
+  int32 limit=4;
+  repeated ComponentReply data = 5;
+  string user_id = 6;
+}
+
+message SearchComponentRelationReply {
+  int32 component_id=1;
+  SearchComponentReply parents = 2;
+  SearchComponentReply children = 3;
+  string user_id = 4;
+}
+
+message StatComponentRefRegionsRequest {
+  repeated DetailRefRegions detail=1;
+  google.protobuf.Timestamp createdStartDate=2;
+  google.protobuf.Timestamp createdEndDate=3;
+  string user_id = 4;
+}
+
+message StatComponentRefMarketRequest {
+  repeated DetailRefMarket detail=1;
+  google.protobuf.Timestamp createdStartDate=2;
+  google.protobuf.Timestamp createdEndDate=3;
+  string user_id = 4;
+}
+
+message DetailRefRegions {
+  int32 id = 1;
+  string label = 2;
+  string name = 3;
+}
+
+message DetailRefMarket {
+  int32 id = 1;
+  string label = 2;
+  string name = 3;
+  repeated int32 stationIds = 4;
+}
+
+message StatComponentRequest {
+  google.protobuf.Timestamp createdStartDate=1;
+  google.protobuf.Timestamp createdEndDate=2;
+  string user_id = 3;
+}
+
+message StatComponentRefComponentTypeRequest {
+  google.protobuf.Timestamp createdStartDate= 1;
+  google.protobuf.Timestamp createdEndDate= 2;
+  repeated int32 ref_component_type_idEnabledList = 3;
+  string user_id= 4;
+}
+
+message DetailStatComponent {
+  int32 id = 1;
+  string label = 2;
+  string name = 3;
+  int32 quantity = 4;
+  double percentage = 5;
+}
+
+message StatComponentReply {
+  repeated DetailStatComponent detail = 1;
+}
+
+message SearchComponentByClientRequest {
+  string client_id = 1;
+  int32 page = 2;
+  int32 limit = 3;
+  string user_id = 4;
+}

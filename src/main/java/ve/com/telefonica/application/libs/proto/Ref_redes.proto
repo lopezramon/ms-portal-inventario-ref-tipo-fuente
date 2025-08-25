@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ve.com.telefonica.grpc";
+option java_outer_classname = "RefNetworkProto";
+
+package ve.com.telefonica;
+
+service RefNetworkGrpcService {
+  rpc Create (CreateRefNetworkRequest) returns (RefNetworkReply) {}
+  rpc Update (UpdateRefNetworkRequest) returns (RefNetworkReply) {}
+  rpc Get (GetRefNetworkRequest) returns (RefNetworkReply) {}
+  rpc GetAll (GetAllRefNetworkRequest) returns (GetAllRefNetworkReply) {}
+  rpc Remove(GetRefNetworkRequest) returns (EmptyRefNetworkReply) {}
+  rpc Search(SearchRefNetworkRequest) returns (SearchRefNetworkReply) {}
+}
+
+message SearchRefNetworkRequest {
+  string query = 1;
+  int32 page_number = 2;
+  int32 results_per_page = 3;
+  string user_id = 4;
+}
+
+message GetRefNetworkRequest {
+  int32 id=1;
+  string user_id = 2;
+}
+
+message GetAllRefNetworkRequest {
+  repeated int32 id=1;
+  string user_id = 2;
+}
+
+message UpdateRefNetworkRequest {
+  int32 id=1;
+  string label= 2;
+  string name= 3;
+  int32 status = 4;
+  string user_id = 5;
+}
+
+message CreateRefNetworkRequest {
+  string label= 1;
+  string name= 2;
+  int32 status = 3;
+  string user_id = 4;
+}
+
+message RefNetworkReply {
+  int32 id=1;
+  string label= 2;
+  string name= 3;
+  int32 status = 4;
+  string user_id = 5;
+}
+
+message GetAllRefNetworkReply {
+  repeated RefNetworkReply data = 1;
+}
+
+message EmptyRefNetworkReply {}
+
+
+message SearchRefNetworkReply {
+  int32 total=1;
+  int32 pages=2;
+  int32 page=3;
+  int32 limit=4;
+  repeated RefNetworkReply data = 5;
+  string user_id = 6;
+}

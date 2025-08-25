@@ -1,0 +1,56 @@
+schemaVersion: 2.2.0
+metadata:
+  name: ms-portal-inventario-ref-tipo-fuente-service
+  version: 1.0.0
+  provider: Red Hat
+  supportUrl: https://github.com/devfile-samples/devfile-support#support-information
+  icon: https://design.jboss.org/quarkus/logo/final/SVG/quarkus_icon_rgb_default.svg
+  website: https://quarkus.io
+  displayName: Quarkus Java
+  namespace: dev-front-oss
+  description: Quarkus with Java
+  tags:
+    - Java
+    - Quarkus
+  projectType: Quarkus
+  language: Java
+  attributes:
+    alpha.dockerimage-port: 8081
+components:
+  - name: image-build-ms-portal-inventario-ref-tipo-fuente-service
+    image:
+      imageName: ms-portal-inventario-ref-tipo-fuente-service:latest
+      dockerfile:
+        uri: src/main/docker/Dockerfile.jvm
+        buildContext: .
+        rootRequired: false
+  - name: kubernetes-deploy
+    attributes:
+      deployment/replicas: 1
+      deployment/cpuRequest: 10m
+      deployment/memoryRequest: 100Mi
+      deployment/container-port: 8081
+    kubernetes:
+      uri: deploy.yaml
+      # uri: serverless-deploy.yaml
+      endpoints:
+        - name: http-8081
+          targetPort: 8081
+          path: /
+          exposure: public
+          protocol: http
+commands:
+  - id: build-image-ms-portal-inventario-ref-tipo-fuente-service
+    apply:
+      component: image-build-ms-portal-inventario-ref-tipo-fuente-service
+  - id: deployk8s
+    apply:
+      component: kubernetes-deploy
+  - id: deploy
+    composite:
+      commands:
+        - build-image-ms-portal-inventario-ref-tipo-fuente-service
+        - deployk8s
+      group:
+        kind: deploy
+        isDefault: true

@@ -1,0 +1,100 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ve.com.telefonica.grpc";
+option java_outer_classname = "ConfigDataProto";
+
+package ve.com.telefonica;
+
+service ConfigDataGrpcService {
+  rpc Create (CreateConfigDataRequest) returns (ConfigDataReply) {}
+  rpc Update (UpdateConfigDataRequest) returns (ConfigDataReply) {}
+  rpc Patch (PatchConfigDataRequest) returns (ConfigDataReply) {}
+  rpc Get (GetConfigDataRequest) returns (ConfigDataReply) {}
+  rpc GetAll (GetAllConfigDataRequest) returns (GetAllConfigDataReply) {}
+  rpc GetAllByNetwork (GetAllConfigDataRequest) returns (GetAllConfigDataReply) {}
+  rpc GetByTypeComponent (GetAllConfigDataRequest) returns (GetAllConfigDataReply) {}
+  rpc Remove(GetConfigDataRequest) returns (EmptyConfigDataReply) {}
+  rpc Search(SearchConfigDataRequest) returns (SearchConfigDataReply) {}
+
+  rpc GetStringResponse (GetStringRequest) returns (StringResponse);
+
+}
+
+message StringResponse {
+    string value = 1;
+}
+
+message GetStringRequest {
+    // Define los campos necesarios para la solicitud
+}
+
+message SearchConfigDataRequest {
+  string query = 1;
+  int32 page_number = 2;
+  int32 results_per_page = 3;
+  string user_id = 4;
+}
+
+message GetConfigDataRequest {
+  int32 id=1;
+  string user_id = 2;
+}
+
+message GetAllConfigDataRequest {
+  repeated int32 id=1;
+  string user_id = 2;
+}
+
+message UpdateConfigDataRequest {
+  int32  id=1;
+  int32  component_type_id = 2;
+  int32  network_id = 3;
+  int32  status = 4;
+  string config_attributes = 5;
+  string config_services = 6;
+  string user_id = 7;
+
+}
+
+message CreateConfigDataRequest {
+  int32  id=1;
+  int32  component_type_id = 2;
+  int32  network_id = 3;
+  int32  status = 4;
+  string config_attributes = 5;
+  string config_services = 6;
+  string user_id = 7;
+}
+
+message PatchConfigDataRequest{
+    int64 id=1;
+    int32  component_type_id = 2;
+    int32 status=3;
+}
+
+message ConfigDataReply {
+  int32  id=1;
+  int32  component_type_id = 2;
+  int32  network_id = 3;
+  int32  status = 4;
+  string config_attributes = 5;
+  string config_services = 6;
+  string user_id = 7;
+
+}
+message GetAllConfigDataReply {
+  repeated ConfigDataReply data = 1;
+}
+
+message EmptyConfigDataReply {}
+
+
+message SearchConfigDataReply {
+  int32 total=1;
+  int32 pages=2;
+  int32 page=3;
+  int32 limit=4;
+  repeated ConfigDataReply data = 5;
+  string user_id = 6;
+}

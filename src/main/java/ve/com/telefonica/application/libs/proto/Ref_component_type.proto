@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ve.com.telefonica.grpc";
+option java_outer_classname = "RefComponentTypeProto";
+
+package ve.com.telefonica;
+
+service RefComponentTypeGrpcService {
+  rpc Create (CreateRefComponentTypeRequest) returns (RefComponentTypeReply) {}
+  rpc Update (UpdateRefComponentTypeRequest) returns (RefComponentTypeReply) {}
+  rpc Patch (PatchRefComponentTypeRequest) returns (RefComponentTypeReply) {}
+  rpc Get (GetRefComponentTypeRequest) returns (RefComponentTypeReply) {}
+  rpc GetAll (GetAllRefComponentTypeRequest) returns (GetAllRefComponentTypeReply) {}
+  rpc Remove(GetRefComponentTypeRequest) returns (EmptyRefComponentTypeReply) {}
+  rpc Search(SearchRefComponentTypeRequest) returns (SearchRefComponentTypeReply) {}
+}
+
+message SearchRefComponentTypeRequest {
+  string query = 1;
+  int32 page_number = 2;
+  int32 results_per_page = 3;
+  string user_id = 4;
+}
+
+message GetRefComponentTypeRequest {
+  int32 id=1;
+  string user_id = 2;
+}
+
+message GetAllRefComponentTypeRequest {
+  repeated int32 id=1;
+  string user_id = 2;
+}
+
+message UpdateRefComponentTypeRequest {
+  int32 id=1;
+  string label= 2;
+  string name= 3;
+  int32 status = 4;
+  string tipo = 5;
+  bool flag_alone = 6;
+  string user_id = 7;
+  string comment_approval = 8;
+}
+
+message CreateRefComponentTypeRequest {
+  string label= 1;
+  string name= 2;
+  int32 status = 3;
+  string tipo = 4;
+  bool flag_alone = 5;
+  string user_id = 6;
+  string comment_approval = 7;
+}
+
+message PatchRefComponentTypeRequest{
+    int64 id=1;
+    string comment_approval=2;
+    int32 status=3;
+}
+
+message RefComponentTypeReply {
+  int32 id=1;
+  string label= 2;
+  string name= 3;
+  int32 status = 4;
+  string tipo = 5;
+  bool flag_alone  = 6;
+  string user_id = 7;
+  string comment_approval = 8;
+}
+message GetAllRefComponentTypeReply {
+  repeated RefComponentTypeReply data = 1;
+}
+
+message EmptyRefComponentTypeReply {}
+
+
+message SearchRefComponentTypeReply {
+  int32 total=1;
+  int32 pages=2;
+  int32 page=3;
+  int32 limit=4;
+  repeated RefComponentTypeReply data = 5;
+  string user_id = 6;
+}

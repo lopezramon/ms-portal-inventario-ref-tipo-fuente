@@ -1,0 +1,124 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ve.com.telefonica.grpc";
+option java_outer_classname = "RefSourceProto";
+
+package ve.com.telefonica;
+
+service RefSourceGrpcService {
+  rpc Create (CreateRefSourceRequest) returns (RefSourceReply) {}
+  rpc Update (UpdateRefSourceRequest) returns (RefSourceReply) {}
+  rpc Get (GetRefSourceIdRequest) returns (RefSourceReply) {}
+  rpc GetById (GetRefSourceRequest) returns (RefSourceReply) {}
+  rpc GetAll (GetAllRefSourceRequest) returns (GetAllRefSourceReply) {}
+  rpc Remove(GetRefSourceRequest) returns (EmptyRefSourceReply) {}
+  rpc Search(SearchRefSourceRequest) returns (SearchRefSourceReply) {}
+}
+
+message SearchRefSourceRequest {
+  string query = 1;
+  int32 page_number = 2;
+  int32 results_per_page = 3;
+  string refNetworkId = 4;
+  string refComponentTypeId = 5;
+  string refTypeSourceId = 6;
+  string status = 7;
+  string label = 8;
+  string name = 9;
+  string user_id = 10;
+}
+
+message GetRefSourceRequest {
+  int32 id=1;
+  string user_id = 4;
+}
+
+message GetRefSourceIdRequest {
+  int32 id=1;
+  int32 refNetworkId = 2;
+  int32 refComponentTypeId = 3;
+  string user_id = 4;
+}
+
+message GetAllRefSourceRequest {
+  repeated int32 id=1;
+  string user_id = 2;
+}
+
+message UpdateRefSourceRequest {
+  int32 id=1;
+  string label= 2;
+  string name= 3;
+  int32 status = 4;
+  int32 refNetworkId = 5;
+  int32 refComponentTypeId = 6;
+  int32 refTypeSourceId = 7;
+  string loginSource = 8;
+  string passwordSource = 9;
+  string ipAddress = 10;
+  string acronym = 11;
+  string managerClass = 12;
+  string manager = 13;
+  string version = 14;
+//  string attribute = 15;
+  string user_id = 15;
+}
+
+message CreateRefSourceRequest {
+  string label= 1;
+  string name= 2;
+  int32 status = 3;
+  int32 refNetworkId = 4;
+  int32 refComponentTypeId = 5;
+  int32 refTypeSourceId = 6;
+  string loginSource = 7;
+  string passwordSource = 8;
+  string ipAddress = 9;
+  string acronym = 10;
+  string managerClass = 11;
+  string manager = 12;
+  string version = 13;
+//  string attribute = 14;
+  string user_id = 14;
+}
+
+message RefSourceReply {
+  int32 id = 1;
+  string label = 2;
+  string name = 3;
+  int32 status = 4;
+  int32 refNetworkId = 5;
+  string refNetworkLabel = 6;
+  int32 refComponentTypeId = 7;
+  string refComponentTypeLabel = 8;
+  int32 refTypeSourceId = 9;
+  string refTypeSourceLabel = 10;
+  string loginSource = 11;
+  string passwordSource = 12;
+  string ipAddress = 13;
+  string acronym = 14;
+  string managerClass = 15;
+  string manager = 16;
+  string version = 17;
+//  string attribute = 18;
+  string user_id = 18;
+}
+
+
+
+message GetAllRefSourceReply {
+  repeated RefSourceReply data = 1;
+}
+
+message EmptyRefSourceReply {}
+
+
+message SearchRefSourceReply {
+  int32 total=1;
+  int32 pages=2;
+  int32 page=3;
+  int32 limit=4;
+  repeated RefSourceReply data = 5;
+  string user_id = 6;
+}

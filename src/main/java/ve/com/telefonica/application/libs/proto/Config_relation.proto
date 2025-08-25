@@ -1,0 +1,112 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ve.com.telefonica.grpc";
+option java_outer_classname = "ConfigRelationProto";
+
+package ve.com.telefonica;
+
+service ConfigRelationGrpcService {
+  rpc Create (CreateConfigRelationRequest) returns (ConfigRelationReply) {}
+  rpc Update (UpdateConfigRelationRequest) returns (ConfigRelationReply) {}
+  rpc Patch (PatchConfigRelationRequest) returns (ConfigRelationReply) {}
+  rpc get (GetConfigRelationRequest) returns (ConfigRelationReply) {}
+  rpc Remove(GetConfigRelationRequest) returns (EmptyConfigRelationReply) {}
+  rpc count (SearchConfigRelationRequest) returns (CountReply) {}
+  rpc search (SearchConfigRelationRequest) returns (SearchConfigRelationReply) {}
+  rpc getAllById (GetAllConfigRelationRequest) returns (GetAllConfigRelationReply) {}
+  rpc getAllByIdTypeComponent (GetAllConfigRelationRequest) returns (GetAllConfigRelationReply) {}
+  rpc getAllByIdTypeComponentFather (GetConfigRelationRequest) returns (GetAllConfigRelationReply) {}
+}
+
+message CreateConfigRelationRequest {
+  string id=1;
+  int32 network_id=2;
+  int32 component_type_id=3;
+  int32 network_father_id=4;
+  int32 component_type_father_id=5;
+  int32 status = 6;
+  string user_id = 10;
+}
+
+message UpdateConfigRelationRequest {
+  string id=1;
+  int32 network_id=2;
+  int32 component_type_id=3;
+  int32 network_father_id=4;
+  int32 component_type_father_id=5;
+  int32 status = 6;
+  string user_id = 10;
+}
+message PatchConfigRelationRequest {
+    int64 id=1;
+    int32  component_type_id = 2;
+    int32 status=3;
+}
+
+
+
+message GetConfigRelationRequest {
+  int32 id=1;
+  string user_id = 2;
+}
+
+message SearchConfigRelationRequest {
+  string id=1;
+  string network_id=2;
+  string component_type_id=3;
+  string network_father_id=4;
+  string component_type_father_id=5;
+  string status = 6;
+  string query = 7;
+  int32 page_number = 8;
+  int32 results_per_page = 9;
+  string user_id = 10;
+}
+
+
+
+message ConfigRelationReply {
+  int64 id=1;
+  int64 network_id=2;
+  int64 component_type_id=3;
+  int64 network_father_id=4;
+  int64 component_type_father_id=5;
+  int32 status = 6;
+  string user_id = 7;
+}
+
+
+
+message CountReply {
+  int64 num=1;
+}
+
+message GetAllConfigRelationRequest {
+  repeated int32 id=1;
+  string user_id = 2;
+}
+
+message GetAllByTypeComponentConfigRelationRequest {
+  repeated int32 id=1;
+  string user_id = 2;
+}
+
+message GetAllConfigRelationReply {
+  repeated ConfigRelationReply data = 1;
+}
+
+message GetAllByTypeComponentConfigRelationReply {
+  repeated ConfigRelationReply data = 1;
+}
+
+message EmptyConfigRelationReply {}
+
+message SearchConfigRelationReply {
+  int32 total=1;
+  int32 pages=2;
+  int32 page=3;
+  int32 limit=4;
+  repeated ConfigRelationReply data = 5;
+  string user_id = 6;
+}
