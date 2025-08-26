@@ -5,9 +5,9 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>ve.com.telefonica</groupId>
-	<artifactId>ms-portal-inventario-ref-tipo-fuente</artifactId>
+	<artifactId>portal-inventario-ref-tipo-fuente-service</artifactId>
     <version>1.0.0</version>
-    <name>ms-portal-inventario-ref-tipo-fuente</name>
+    <name>portal-inventario-ref-tipo-fuente-service</name>
 
 	<properties>
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
@@ -73,6 +73,12 @@
             <version>3.1.0</version>
         </dependency>
         <dependency>
+            <groupId>org.jasypt</groupId>
+            <artifactId>jasypt</artifactId>
+            <version>1.9.3</version>
+        </dependency>
+
+        <dependency>
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-hibernate-reactive</artifactId>
         </dependency>
@@ -127,11 +133,6 @@
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.11.0</version>
-        </dependency>
-        <dependency>
-            <groupId>org.jasypt</groupId>
-            <artifactId>jasypt</artifactId>
-            <version>1.9.3</version>
         </dependency>
 	</dependencies>
 

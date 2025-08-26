@@ -1,6 +1,6 @@
 schemaVersion: 2.2.0
 metadata:
-  name: ms-portal-inventario-ref-tipo-fuente-service
+  name: portal-inventario-ref-tipo-fuente-service-service
   version: 1.0.0
   provider: Red Hat
   supportUrl: https://github.com/devfile-samples/devfile-support#support-information
@@ -17,9 +17,9 @@ metadata:
   attributes:
     alpha.dockerimage-port: 8081
 components:
-  - name: image-build-ms-portal-inventario-ref-tipo-fuente-service
+  - name: image-build-portal-inventario-ref-tipo-fuente-service-service
     image:
-      imageName: ms-portal-inventario-ref-tipo-fuente-service:latest
+      imageName: portal-inventario-ref-tipo-fuente-service-service:latest
       dockerfile:
         uri: src/main/docker/Dockerfile.jvm
         buildContext: .
@@ -40,16 +40,16 @@ components:
           exposure: public
           protocol: http
 commands:
-  - id: build-image-ms-portal-inventario-ref-tipo-fuente-service
+  - id: build-image-portal-inventario-ref-tipo-fuente-service-service
     apply:
-      component: image-build-ms-portal-inventario-ref-tipo-fuente-service
+      component: image-build-portal-inventario-ref-tipo-fuente-service-service
   - id: deployk8s
     apply:
       component: kubernetes-deploy
   - id: deploy
     composite:
       commands:
-        - build-image-ms-portal-inventario-ref-tipo-fuente-service
+        - build-image-portal-inventario-ref-tipo-fuente-service-service
         - deployk8s
       group:
         kind: deploy

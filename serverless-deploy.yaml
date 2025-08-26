@@ -1,0 +1,48 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: portal-inventario-ref-tipo-fuente-service
+  namespace: dev-front-oss 
+  labels:
+    app: portal-inventario-ref-tipo-fuente-service
+spec:
+  template:
+    metadata:
+      labels:
+        app: portal-inventario-ref-tipo-fuente-service
+      annotations:
+        # Anotaciones de autoescalado para Knative.
+        minScale: "0" # permite escalar a cero pods cuando no hay tráfico.
+        maxScale: "1"
+        autoscaling.knative.dev/metric: "concurrency" # o "cpu"
+        autoscaling.knative.dev/target: "100" # Para 'concurrency', número de peticiones concurrentes por pod.
+        # autoscaling.knative.dev/targetUtilizationPercentage: "75" # Para 'cpu', porcentaje de utilización de CPU.
+    spec:
+      containers:
+        - name: portal-inventario-ref-tipo-fuente-service-container 
+          image: image-registry.openshift-image-registry.svc:5000/dev-front-oss/portal-inventario-ref-tipo-fuente-service:latest
+          ports:
+            - name: http 
+              containerPort: 8080 
+              protocol: TCP 
+          resources: 
+            requests:
+              memory: "100Mi" #
+              cpu: "10m" #
+            # limits: # Se puede definir un limite si fuese necesario.
+            #   memory: "250Mi"
+            #   cpu: "200m"
+          readinessProbe: # Sondas de salud para que Knative gestione los pods.
+            httpGet:
+              path: /q/health/ready 
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /q/health/live 
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+      timeoutSeconds: 300 
+      # enableServiceLinks: false # Deshabilita la inyección de variables de entorno de servicios K8s si no las necesitas.
